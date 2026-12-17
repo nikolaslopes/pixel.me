@@ -1,6 +1,6 @@
 # pixel.me
 
-pixel.me turns an image into pixel art. Drop or select a file, choose an old-school preset, and the pixelated result appears next to the original. The conversion stays in the browser.
+pixel.me turns an image into pixel art in the browser. Drop or select a file, choose an old-school preset, and the original stays beside the result, so you can see what changed. The picture never leaves the page.
 
 ![pixel.me home, with the image drop field](.github/assets/home.jpg)
 ![pixel.me settings and pixel art preview](.github/assets/readme-s2.png)
