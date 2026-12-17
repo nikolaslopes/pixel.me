@@ -4,7 +4,7 @@
     "subtitle": "ワンクリックで画像をピクセルアートに変換"
   },
   "upload": {
-    "title": "クリックして画像を選択",
+    "title": "画像をドロップ、またはクリックして選択",
     "description": "PNG, JPG, WebP 最大10MBまで • 透明度対応",
     "drop": "ここに画像をドロップ",
     "dropDescription": "離してアップロード",
