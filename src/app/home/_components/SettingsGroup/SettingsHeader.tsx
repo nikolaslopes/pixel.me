@@ -1,4 +1,4 @@
-import { FilePlus, RefreshCw, Settings } from 'lucide-react';
+import { FilePlusIcon, GearIcon, ReloadIcon } from '@radix-ui/react-icons';
 import { useTranslation } from 'react-i18next';
 
 export interface SettingsHeaderProps {
@@ -15,7 +15,7 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
   return (
     <div className="mb-4 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
       <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-        <Settings size={20} />
+        <GearIcon className="size-5" />
         {getText('settings.title')}
       </h3>
 
@@ -24,7 +24,7 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
           onClick={onResetSettings}
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600/60 px-3 py-2 text-sm text-blue-100 transition-all hover:bg-blue-600/90 md:flex-initial"
         >
-          <RefreshCw size={14} />
+          <ReloadIcon className="size-3.5" />
           {getText('settings.reset')}
         </button>
 
@@ -32,7 +32,7 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
           onClick={onAddNewImage}
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600/60 px-3 py-2 text-sm text-blue-100 transition-all hover:bg-blue-600/90 md:flex-initial"
         >
-          <FilePlus size={14} />
+          <FilePlusIcon className="size-3.5" />
           {getText('settings.newImage')}
         </button>
       </div>

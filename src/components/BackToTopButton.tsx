@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronUp } from 'lucide-react';
+import { ChevronUpIcon } from '@radix-ui/react-icons';
 
 export const BackToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -39,7 +39,7 @@ export const BackToTopButton = () => {
       className="fixed right-8 bottom-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-pink-600 focus:ring-2 focus:ring-pink-400 focus:ring-offset-2 focus:ring-offset-gray-900 focus:outline-none"
       aria-label="Get to top"
     >
-      <ChevronUp size={24} />
+      <ChevronUpIcon className="size-6" />
     </button>
   );
 };

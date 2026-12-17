@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Palette, Download } from 'lucide-react';
+import { DownloadIcon } from '@radix-ui/react-icons';
+
+import { PaletteIcon } from '@/components/PaletteIcon';
 
 interface PixelArtCardProps {
   src: string | null;
@@ -14,7 +16,7 @@ export const PixelArtCard: React.FC<PixelArtCardProps> = ({ src, loading, onDown
     <div className="rounded-xl border border-white/20 bg-white/10 p-6 backdrop-blur-lg">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-          <Palette size={20} />
+          <PaletteIcon className="size-5" />
           {getText('results.pixelArt')}
         </h3>
         {src && !loading && (
@@ -22,7 +24,7 @@ export const PixelArtCard: React.FC<PixelArtCardProps> = ({ src, loading, onDown
             onClick={onDownload}
             className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-2 text-white transition-all hover:from-pink-600 hover:to-purple-700"
           >
-            <Download size={16} />
+            <DownloadIcon className="size-4" />
             {getText('results.download')}
           </button>
         )}
