@@ -1,4 +1,4 @@
-import { HelpCircle } from 'lucide-react';
+import { QuestionMarkCircledIcon } from '@radix-ui/react-icons';
 import * as Tooltip from '@radix-ui/react-tooltip';
 
 interface ToggleControlProps {
@@ -21,7 +21,7 @@ export const ToggleControl: React.FC<ToggleControlProps> = ({
           <label className="text-sm text-blue-200">{label}</label>
           <Tooltip.Trigger asChild>
             <button type="button" aria-label={`Ajuda sobre ${label}`}>
-              <HelpCircle className="size-4 text-blue-400 opacity-50 transition-opacity hover:opacity-75" />
+              <QuestionMarkCircledIcon className="size-4 text-blue-400 opacity-50 transition-opacity hover:opacity-75" />
             </button>
           </Tooltip.Trigger>
         </div>

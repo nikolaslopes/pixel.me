@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDownIcon } from '@radix-ui/react-icons';
 
 const languages = {
-  en: { name: 'English', flag: '🇺🇸' },
-  pt: { name: 'Português', flag: '🇧🇷' },
-  es: { name: 'Español', flag: '🇪🇸' },
-  fr: { name: 'Français', flag: '🇫🇷' },
-  de: { name: 'Deutsch', flag: '🇩🇪' },
-  ja: { name: '日本語', flag: '🇯🇵' },
+  en: 'English',
+  pt: 'Português',
+  es: 'Español',
+  fr: 'Français',
+  de: 'Deutsch',
+  ja: '日本語',
 };
 
 export const LanguageSwitcher: React.FC = () => {
@@ -40,26 +40,24 @@ export const LanguageSwitcher: React.FC = () => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 rounded-md bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 md:text-lg"
+        className="flex h-10 items-center gap-2 rounded-xl bg-white/10 px-3 text-sm font-medium text-white ring-1 ring-white/15 transition-colors hover:bg-white/15"
       >
-        <span>{currentLanguage.flag}</span>
-        <ChevronDown
-          size={16}
-          className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+        <span>{currentLanguage}</span>
+        <ChevronDownIcon
+          className={`size-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
 
       {isOpen && (
-        <div className="ring-opacity-5 absolute top-full right-0 z-2 mt-2 w-40 origin-top-right rounded-md bg-white p-1 shadow-lg ring-1 ring-black">
-          {Object.entries(languages).map(([code, { name, flag }]) => (
+        <div className="absolute top-full right-0 z-30 mt-2 w-40 origin-top-right rounded-xl bg-slate-950/95 p-1 shadow-lg ring-1 ring-white/15">
+          {Object.entries(languages).map(([code, name]) => (
             <button
               key={code}
               onClick={() => changeLanguage(code)}
-              className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 disabled:opacity-50"
+              className="flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-blue-100 transition-colors hover:bg-white/10 disabled:opacity-50"
               disabled={i18n.language === code}
             >
-              <span>{flag}</span>
-              <span>{name}</span>
+              {name}
             </button>
           ))}
         </div>

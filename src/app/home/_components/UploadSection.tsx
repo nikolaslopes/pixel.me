@@ -1,5 +1,5 @@
 import { ChangeEvent, RefObject, useState, DragEvent } from 'react';
-import { Upload } from 'lucide-react';
+import { UploadIcon } from '@radix-ui/react-icons';
 import { useTranslation } from 'react-i18next';
 
 import { ErrorMessage } from './ErrorMessage';
@@ -96,14 +96,14 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
   };
 
   return (
-    <div className="mb-6 rounded-xl border border-white/20 bg-white/10 p-6 backdrop-blur-lg">
+    <div className="mb-6">
       {errorMessage && <ErrorMessage message={errorMessage} />}
 
       <div
-        className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-all duration-200 ${
+        className={`cursor-pointer rounded-2xl border border-dashed px-6 py-10 text-center transition-colors duration-200 ${
           isDragOver
-            ? 'scale-105 border-pink-400 bg-pink-400/10'
-            : 'border-blue-300 hover:border-pink-400'
+            ? 'border-pink-400 bg-pink-400/10'
+            : 'border-white/25 bg-white/5 hover:border-pink-400/70 hover:bg-white/10'
         }`}
         onClick={onUploadClick}
         onDragEnter={handleDragEnter}
@@ -111,16 +111,19 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
         onDragOver={handleDragOver}
         onDrop={handleDrop}
       >
-        <Upload
-          className={`mx-auto mb-4 transition-colors duration-200 ${
-            isDragOver ? 'text-pink-400' : 'text-blue-300'
+        <span
+          className={`mx-auto mb-4 flex size-12 items-center justify-center rounded-xl ring-1 ${
+            isDragOver
+              ? 'bg-pink-400/15 text-pink-300 ring-pink-400/40'
+              : 'bg-white/10 text-pink-400 ring-white/15'
           }`}
-          size={48}
-        />
-        <p className="mb-2 text-lg text-white">
+        >
+          <UploadIcon className="size-5" />
+        </span>
+        <p className="text-base text-white">
           {isDragOver ? getText('upload.drop') : getText('upload.title')}
         </p>
-        <p className="text-sm text-blue-200">
+        <p className="mt-1 text-xs text-blue-200/80">
           {isDragOver ? getText('upload.dropDescription') : getText('upload.description')}
         </p>
         <input

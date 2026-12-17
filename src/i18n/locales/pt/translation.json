@@ -4,7 +4,7 @@
     "subtitle": "Transforme suas imagens em pixel art com um clique"
   },
   "upload": {
-    "title": "Clique para selecionar uma imagem",
+    "title": "Arraste uma imagem ou clique para escolher",
     "description": "PNG, JPG, WebP até 10MB • Suporte à transparência",
     "drop": "Solte suas imagens aqui",
     "dropDescription": "Solte para enviar",
